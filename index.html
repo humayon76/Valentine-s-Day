@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Special | Humayon</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0f0000;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            perspective: 1500px;
+        }
+
+        /* --- Background Animation --- */
+        .stars { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+        /* --- The Book Structure --- */
+        .book {
+            position: relative;
+            width: 350px;
+            height: 500px;
+            z-index: 10;
+            transition: transform 0.5s;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            background: linear-gradient(135deg, #ff0055, #80002b);
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-left: 5px solid rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .active { display: flex; animation: flipPage 1s forwards; }
+
+        @keyframes flipPage {
+            0% { transform: rotateY(90deg); opacity: 0; }
+            100% { transform: rotateY(0deg); opacity: 1; }
+        }
+
+        h2 { font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 20px; }
+        p { font-size: 1rem; line-height: 1.6; margin-bottom: 30px; }
+
+        .btn {
+            background: white;
+            color: #ff0055;
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.1); background: #ffeef2; }
+
+        /* --- Decorations --- */
+        .heart-icon { font-size: 60px; margin-bottom: 20px; filter: drop-shadow(0 0 10px white); }
+
+        /* --- Footer Credit --- */
+        .footer {
+            position: fixed;
+            bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+            color: rgba(255,255,255,0.4);
+            font-size: 1.1rem;
+            z-index: 100;
+        }
+
+        /* Heart Rain */
+        .falling-heart {
+            position: fixed;
+            color: #ff3366;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <audio id="love-audio" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="stars" id="stars-container"></div>
+
+    <div class="book">
+        <div class="page active" id="p1">
+            <div class="heart-icon">💝</div>
+            <h2>Valentine's Story</h2>
+            <p>আজকের এই দিনটি আমাদের ভালোবাসার বইয়ের একটি সুন্দর পাতা। চলো পাতাটি উল্টাই?</p>
+            <button class="btn" onclick="nextPage(1)">বইটি খোলো</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h2>তুমি সেই আলো...</h2>
+            <p>হাজারো মানুষের ভিড়ে আমার চোখ শুধু তোমাকেই খুঁজে পায়। তুমি আমার জীবনের শ্রেষ্ঠ কবিতা।</p>
+            <button class="btn" onclick="nextPage(2)">পরের পাতা</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h2>চিরকাল পাশে</h2>
+            <p>বসন্তের বাতাস হোক কিংবা শ্রাবণের মেঘ, আমি কথা দিচ্ছি তোমার হাতটি শক্ত করে ধরে রাখবো চিরদিন।</p>
+            <button class="btn" onclick="nextPage(3)">শেষ পাতা</button>
+        </div>
+
+        <div class="page" id="p4">
+            <div class="heart-icon">💖</div>
+            <h2>Happy Valentine's Day!</h2>
+            <p>আজ এবং প্রতিদিন আমি তোমাকে আরও বেশি ভালোবাসবো। তুমি শুধু আমার হয়েই থেকো।</p>
+            <button class="btn" onclick="location.reload()">আবার শুরু করি</button>
+        </div>
+    </div>
+
+    <div class="footer">Creator & Designer: Muhammad Humayon</div>
+
+    <script>
+        // --- Page Navigation ---
+        function nextPage(current) {
+            const outPage = document.getElementById('p' + current);
+            const inPage = document.getElementById('p' + (current + 1));
+
+            gsap.to(outPage, {
+                duration: 0.8,
+                rotateY: -110,
+                opacity: 0,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    outPage.style.display = "none";
+                    inPage.classList.add('active');
+                }
+            });
+        }
+
+        // --- Music ---
+        function playMusic() {
+            document.getElementById('love-audio').play();
+        }
+
+        // --- Heart Rain ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'falling-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            document.body.appendChild(heart);
+
+            gsap.to(heart, {
+                y: '110vh',
+                x: (Math.random() - 0.5) * 200,
+                rotation: Math.random() * 360,
+                duration: Math.random() * 3 + 3,
+                ease: "none",
+                onComplete: () => heart.remove()
+            });
+        }
+        setInterval(createHeart, 400);
+
+        // --- Sparkle Effect ---
+        function createSparkle() {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.background = 'white';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.borderRadius = '50%';
+            document.getElementById('stars-container').appendChild(star);
+            
+            gsap.to(star, {opacity: 0, duration: 2, repeat: -1, yoyo: true});
+        }
+        for(let i=0; i<50; i++) createSparkle();
+
+    </script>
+</body>
+</html>
